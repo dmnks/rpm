@@ -264,7 +264,8 @@ The following RPM specific functions are available:
 
 *glob(*_PATTERN_, [_FLAGS_]*)*
 	Return a table of pathnames matching _PATTERN_.
-	If _FLAGS_ contains *c*, return _PATTERN_ in case of no matches.
+	If no matches are found and _FLAGS_ contains *c*, instead of raising an
+	error, populate the table with _PATTERN_ as the only element.
 
 	Example:
 	```

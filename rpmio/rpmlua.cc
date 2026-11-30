@@ -969,7 +969,7 @@ static int rpm_glob(lua_State *L)
 	    lua_rawseti(L, -2, i + 1);
 	}
 	argvFree(argv);
-    } else if (rc != GLOB_NOMATCH) {
+    } else {
 	luaL_error(L, "glob %s failed: %s", pat, strerror(errno));
     }
 

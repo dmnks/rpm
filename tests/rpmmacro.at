@@ -1172,12 +1172,12 @@ aaa/b*
 [])
 
 RPMTEST_CHECK([
-mkdir -p aaa/{123,223,323,322,321}
-rpm --eval "%{lua:for i,p in ipairs(rpm.glob('aaa/b*')) do print(p..'\\n') end}"
+rpm --eval "%{lua:m = rpm.glob('aaa/b*')}"
 ],
-[0],
+[1],
 [],
-[])
+[[error: lua script failed: [string "<lua>"]:1: glob aaa/b* failed: No such file or directory
+]])
 RPMTEST_CLEANUP
 
 RPMTEST_SETUP([lua macro arguments])
